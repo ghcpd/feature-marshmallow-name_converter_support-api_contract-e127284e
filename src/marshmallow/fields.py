@@ -710,6 +710,13 @@ class Pluck(Nested):
         )
         self.field_name = field_name
 
+    def _bind_to_schema(self, field_name: str, parent) -> None:
+        # Preserve self.field_name, which stores the nested field to pluck,
+        # not the name of this field within the parent schema.
+        pluck_field_name = self.field_name
+        super()._bind_to_schema(field_name, parent)
+        self.field_name = pluck_field_name
+
     @property
     def _field_data_key(self) -> str:
         only_field = self.schema.fields[self.field_name]
