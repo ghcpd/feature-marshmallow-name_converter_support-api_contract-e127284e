@@ -1,0 +1,1549 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `4e2d01f9-0006-487a-8a1b-4e138ac797c2`  
+> - **Started:** 4/20/2026, 7:18:01 AM  
+> - **Duration:** 2m 5s  
+> - **Exported:** 4/20/2026, 7:20:07 AM  
+
+---
+
+<sub>⏱️ 2s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_27119160.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_27119160.txt.**
+
+/tmp/prompt_27119160.txt
+
+<details>
+<summary>73 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo  (read & edit files here)
+8. - Docker container: bugbash-9c188a3a  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Pluck fields broken after latest upgrade — KeyError
+12. 
+13. I just updated marshmallow and now all my schemas that use `Pluck` are completely broken. Any time I try to load or dump data through a schema that has a `Pluck` field, I get a `KeyError`.
+14. 
+15. Here's roughly what I'm doing:
+16. 
+17. ```python
+18. from marshmallow import Schema, fields
+19. 
+20. class AlbumSchema(Schema):
+21.     title = fields.Str()
+22.     artist = fields.Str()
+23. 
+24. class PlaylistSchema(Schema):
+25.     name = fields.Str()
+26.     featured_title = fields.Pluck(AlbumSchema, "title")
+27. 
+28. PlaylistSchema().load({"name": "My Playlist", "featured_title": "Abbey Road"})
+29. ```
+30. 
+31. This now throws:
+32. 
+33. ```
+34. KeyError: 'featured_title'
+35. ```
+36. 
+37. The really confusing part is that the key in the error is the name of my Pluck field (`featured_title`), not the field I'm trying to pull out of the nested schema (`title`). It's like the Pluck field somehow forgets which nested field it's supposed to extract and instead tries to look up its own name inside the nested schema, which obviously doesn't exist there.
+38. 
+39. This worked perfectly on the previous version. I haven't changed any of my own code — only upgraded the marshmallow package.
+40. 
+41. I also tried with `dump()` and it's the same error. Every schema that uses `Pluck` is affected, regardless of the nested schema or field names involved.
+42. 
+43. I'm running Python 3.10 on Linux (Ubuntu 22.04). Could this be some kind of initialization ordering issue? Or maybe a change in how field metadata gets passed around during schema setup? I'm honestly not sure what could have changed to cause this.
+44. 
+45. Any help appreciated — this is blocking our API from starting up at all since we use Pluck pretty heavily.
+46. 
+47. ## Setup (if needed)
+48. ```bash
+49. docker exec bugbash-9c188a3a bash -c "cd /repo && pip install -e '.[dev]'"
+50. ```
+51. 
+52. ## Testing
+53. Files are bind-mounted — edits in /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo are immediately visible
+54. in the container. No sync step is needed.
+55. ```bash
+56. docker exec bugbash-9c188a3a bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs"
+57. ```
+58. 
+59. ## Workflow
+60. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo.
+61.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+62. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+63. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo.
+64. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+65.    docker exec bugbash-9c188a3a bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs"
+66. 5. **Iterate** until all tests pass.
+67. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo && git diff` to output the final patch.
+68. 
+69. IMPORTANT:
+70. - Only modify files necessary to fix the bug.
+71. - Do NOT refactor or change unrelated code.
+72. - Ensure ALL existing tests still pass.
+73.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `bash`
+
+**Check repo status and container image**
+
+$ git --no-pager status --short && printf '\nDEPS_IMAGE=%s\n' "$DEPS_IMAGE"
+
+```
+?? final_prompt.txt
+
+DEPS_IMAGE=
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### 💬 Copilot
+
+I’ve isolated this to the schema/field wiring and am patching the regression now.
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "class\\s+Pluck|def\\s+_bind_to_schema|name_converter|data_key|attribute",
+  "path": "/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "n": true,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>100 lines</summary>
+
+```
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:    :param attrs: Mapping of class attributes
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:    a ``_declared_fields`` attribute, which is a dictionary mapping attribute
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:    names to field objects. Also sets the ``opts`` class attribute, which is
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        # Remove fields from list of class attributes to avoid shadowing
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        # Schema attributes/methods in case of name conflict
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                # In case we didn't find the attribute and didn't break above.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        name_converter = getattr(meta, "name_converter", None)
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        if name_converter is not None:
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            callable_or_raise(name_converter)
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        self.name_converter = name_converter
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    exclude = ("password", "secret_attribute")
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            Type checkers will only check the attributes of the `Meta <marshmallow.Schema.Meta>`
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    # Type checkers will check attributes
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        name_converter: typing.ClassVar[typing.Callable[[str], str] | None]
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        (e.g. ``data_key``). When set, automatically applies the conversion to all
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        fields that do not have an explicit ``data_key``. Defaults to `None`.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:    def get_attribute(self, obj: typing.Any, attr: str, default: typing.Any):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            # on the ValidationError's valid_data attribute
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            key = field_obj.data_key if field_obj.data_key is not None else attr_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    field_obj.data_key if field_obj.data_key is not None else attr_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    key = field_obj.attribute or attr_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    field_obj.data_key if field_obj.data_key is not None else field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            data_key: str
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                data_key = SCHEMA
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    data_key = (
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                        field_obj.data_key
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                        if field_obj.data_key is not None
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    data_key = field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            error_store.store_error(err.messages, data_key, index=index)
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        dump_data_keys = [
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            field_obj.data_key if field_obj.data_key is not None else name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        if len(dump_data_keys) != len(set(dump_data_keys)):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            data_keys_duplicates = {
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                x for x in dump_data_keys if dump_data_keys.count(x) > 1
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                "The data_key argument for one or more fields collides "
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                "with another field's name or data_key argument. "
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                f"data_key arguments: {list(data_keys_duplicates)}"
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        load_attributes = [obj.attribute or name for name, obj in load_fields.items()]
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        if len(load_attributes) != len(set(load_attributes)):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            attributes_duplicates = {
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                x for x in load_attributes if load_attributes.count(x) > 1
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                "The attribute argument for one or more fields collides "
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                "with another field's name or attribute argument. "
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                f"attribute arguments: {list(attributes_duplicates)}"
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        """Bind field to the schema, setting any necessary attributes on the
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        # Eagerly resolve data_key at bind time so that name conversion only
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        if field_obj.data_key is None:
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            field_obj.data_key = (
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                self.opts.name_converter(field_name)
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                if self.opts.name_converter is not None
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                data_key = (
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    field_obj.data_key if field_obj.data_key is not None else field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                do_validate = functools.partial(validator, data_key=data_key)
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                            value = item[field_obj.attribute or field_name]
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                                field_name=data_key,
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                        value = data[field_obj.attribute or field_name]
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                            field_name=data_key,
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/utils.py:    this method by default to access attributes of the source object. For object `x`
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/utils.py:    and attribute `i`, this method first tries to access `x[i]`, and then falls back to
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    data_key: str | None
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    attribute: str | None
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    :param data_key: The name of the dict key in the external representation, i.e.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    :param attribute: The name of the key/attribute in the internal representation, i.e.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        If `None`, the key/attribute will match the name of the field.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        outputting multiple fields for a single attribute, or using keys/attributes
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        you should use ``data_key`` instead.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        Add ``data_key`` parameter for the specifying the key in the input and
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    #  to exist as attributes on the objects to serialize. Set this to False
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        data_key: str | None = None,
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        attribute: str | None = None,
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        self.attribute = attribute
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        self.data_key = data_key
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:            f"attribute={self.attribute!r}, "
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        :param attr: The attribute/key in `obj` to get the value from.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        check_key = attr if self.attribute is None else self.attribute
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        :param attr: The attribute/key to get from the object.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        :param obj: The object to access the attribute/key from.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        :param attr: The attribute/key in `data` to deserialize.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        :param attr: The attribute or key on the object to be serialized.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        :param attr: The attribute/key in `data` to be deserialized.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    the instance's ``exclude``, ``only``, and ``many`` attributes will be respected.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:class Pluck(Nested):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    def _field_data_key(self) -> str:
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        return only_field.data_key or self.field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:            return utils.pluck(ret, key=self._field_data_key)
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        return ret[self._field_data_key]
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:            value = [{self._field_data_key: v} for v in value]
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:            value = {self._field_data_key: value}
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    :param default: Default value for the field if the attribute is not set.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:    :param constant: The constant to return for the field attribute.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/validate.py:            of an attribute of the choice objects. Defaults to `str()`.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/decorators.py:    .. versionchanged:: 4.0.0 Decorated methods receive ``data_key`` as a keyword argument.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/decorators.py:    # Set a __marshmallow_hook__ attribute instead of wrapping in some class,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo**
+
+"src/**/*.py" in /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo
+
+<details>
+<summary>14 matches</summary>
+
+```
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/utils.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/class_registry.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/__init__.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/types.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/constants.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/experimental/__init__.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/experimental/context.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/orderedset.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/validate.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/exceptions.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/error_store.py
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/decorators.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `sql`
+
+**Track bugfix todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track bugfix todos",
+  "query": "INSERT INTO todos (id, title, description, status) VALUES ('inspect-pluck-regression','Inspect Pluck regression','Trace the Pluck/Nested field binding regression and identify the root cause in src/ without using tests as guidance.','in_progress'),('patch-pluck-binding','Patch Pluck binding','Implement the minimal source change that restores Pluck load/dump behavior and stays compatible with name conversion.','pending'),('validate-fix','Validate regression fix','Run the targeted pytest cases inside the provided container and confirm they pass.','pending');"
+}
+```
+
+</details>
+
+```
+3 row(s) inserted. Last inserted row ID: 3.
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py (lines 150-340)
+
+<details>
+<summary>191 lines</summary>
+
+```
+150.     :param required: Raise a :exc:`ValidationError` if the field value
+151.         is not supplied during deserialization.
+152.     :param allow_none: Set this to `True` if `None` should be considered a valid value during
+153.         validation/deserialization. If set to `False` (the default), `None` is considered invalid input.
+154.         If ``load_default`` is explicitly set to `None` and ``allow_none`` is unset,
+155.         `allow_none` is implicitly set to ``True``.
+156.     :param load_only: If `True` skip this field during serialization, otherwise
+157.         its value will be present in the serialized data.
+158.     :param dump_only: If `True` skip this field during deserialization, otherwise
+159.         its value will be present in the deserialized object. In the context of an
+160.         HTTP API, this effectively marks the field as "read-only".
+161.     :param error_messages: Overrides for `Field.default_error_messages`.
+162.     :param metadata: Extra information to be stored as field metadata.
+163. 
+164.     .. versionchanged:: 3.0.0b8
+165.         Add ``data_key`` parameter for the specifying the key in the input and
+166.         output data. This parameter replaced both ``load_from`` and ``dump_to``.
+167.     .. versionchanged:: 3.13.0
+168.         Replace ``missing`` and ``default`` parameters with ``load_default`` and ``dump_default``.
+169.     .. versionchanged:: 3.24.0
+170.         `Field <marshmallow.fields.Field>` should no longer be used as a field within a `Schema <marshmallow.Schema>`.
+171.         Use `Raw <marshmallow.fields.Raw>` or another `Field <marshmallow.fields.Field>` subclass instead.
+172.     .. versionchanged:: 4.0.0
+173.         Remove ``context`` property.
+174.     .. versionchanged:: 4.3.0
+175.         Add ``pre_load`` and ``post_load``.
+176.     """
+177. 
+178.     # Some fields, such as Method fields and Function fields, are not expected
+179.     #  to exist as attributes on the objects to serialize. Set this to False
+180.     #  for those fields
+181.     _CHECK_ATTRIBUTE = True
+182. 
+183.     #: Default error messages for various kinds of errors. The keys in this dictionary
+184.     #: are passed to `Field.make_error`. The values are error messages passed to
+185.     #: :exc:`marshmallow.exceptions.ValidationError`.
+186.     default_error_messages: types.ErrorMessages = {
+187.         "required": "Missing data for required field.",
+188.         "null": "Field may not be null.",
+189.         "validator_failed": "Invalid value.",
+190.     }
+191. 
+192.     def __init__(
+193.         self,
+194.         *,
+195.         load_default: typing.Any = missing_,
+196.         dump_default: typing.Any = missing_,
+197.         data_key: str | None = None,
+198.         attribute: str | None = None,
+199.         validate: types.Validator | typing.Iterable[types.Validator] | None = None,
+200.         pre_load: (
+201.             types.PreLoadCallable | typing.Iterable[types.PreLoadCallable] | None
+202.         ) = None,
+203.         post_load: (
+204.             types.PostLoadCallable | typing.Iterable[types.PostLoadCallable] | None
+205.         ) = None,
+206.         required: bool = False,
+207.         allow_none: bool | None = None,
+208.         load_only: bool = False,
+209.         dump_only: bool = False,
+210.         error_messages: types.ErrorMessages | None = None,
+211.         metadata: typing.Mapping[str, typing.Any] | None = None,
+212.     ) -> None:
+213.         self.dump_default = dump_default
+214.         self.load_default = load_default
+215. 
+216.         self.attribute = attribute
+217.         self.data_key = data_key
+218.         self.validate = validate
+219.         self.validators = self._normalize_processors(validate, param="validate")
+220.         self.pre_load = self._normalize_processors(pre_load, param="pre_load")
+221.         self.post_load = self._normalize_processors(post_load, param="post_load")
+222. 
+223.         # If allow_none is None and load_default is None
+224.         # None should be considered valid by default
+225.         self.allow_none = load_default is None if allow_none is None else allow_none
+226.         self.load_only = load_only
+227.         self.dump_only = dump_only
+228.         if required is True and load_default is not missing_:
+229.             raise ValueError("'load_default' must not be set for required fields.")
+230.         self.required = required
+231. 
+232.         metadata = metadata or {}
+233.         self.metadata = metadata
+234.         # Collect default error message from self and parent classes
+235.         messages: types.ErrorMessages = {}
+236.         for cls in reversed(self.__class__.__mro__):
+237.             messages.update(getattr(cls, "default_error_messages", {}))
+238.         messages.update(error_messages or {})
+239.         self.error_messages = messages
+240. 
+241.         self.parent: Field | Schema | None = None
+242.         self.name: str | None = None
+243.         self.root: Schema | None = None
+244. 
+245.     def __repr__(self) -> str:
+246.         return (
+247.             f"<fields.{self.__class__.__name__}(dump_default={self.dump_default!r}, "
+248.             f"attribute={self.attribute!r}, "
+249.             f"validate={self.validate}, required={self.required}, "
+250.             f"load_only={self.load_only}, dump_only={self.dump_only}, "
+251.             f"load_default={self.load_default}, allow_none={self.allow_none}, "
+252.             f"error_messages={self.error_messages})>"
+253.         )
+254. 
+255.     def __deepcopy__(self, memo):
+256.         return copy.copy(self)
+257. 
+258.     def get_value(
+259.         self,
+260.         obj: typing.Any,
+261.         attr: str,
+262.         accessor: (
+263.             typing.Callable[[typing.Any, str, typing.Any], typing.Any] | None
+264.         ) = None,
+265.         default: typing.Any = missing_,
+266.     ) -> _InternalT:
+267.         """Return the value for a given key from an object.
+268. 
+269.         :param obj: The object to get the value from.
+270.         :param attr: The attribute/key in `obj` to get the value from.
+271.         :param accessor: A callable used to retrieve the value of `attr` from
+272.             the object `obj`. Defaults to `marshmallow.utils.get_value`.
+273.         """
+274.         accessor_func = accessor or utils.get_value
+275.         check_key = attr if self.attribute is None else self.attribute
+276.         return accessor_func(obj, check_key, default)
+277. 
+278.     def _validate(self, value: typing.Any) -> None:
+279.         """Perform validation on ``value``. Raise a :exc:`ValidationError` if validation
+280.         does not succeed.
+281.         """
+282.         self._validate_all(value)
+283. 
+284.     @property
+285.     def _validate_all(self) -> typing.Callable[[typing.Any], None]:
+286.         return And(*self.validators)
+287. 
+288.     def make_error(self, key: str, **kwargs) -> ValidationError:
+289.         """Helper method to make a `ValidationError` with an error message
+290.         from ``self.error_messages``.
+291.         """
+292.         try:
+293.             msg = self.error_messages[key]
+294.         except KeyError as error:
+295.             class_name = self.__class__.__name__
+296.             message = (
+297.                 f"ValidationError raised by `{class_name}`, but error key `{key}` does "
+298.                 "not exist in the `error_messages` dictionary."
+299.             )
+300.             raise AssertionError(message) from error
+301.         if isinstance(msg, (str, bytes)):
+302.             msg = msg.format(**kwargs)
+303.         return ValidationError(msg)
+304. 
+305.     def _validate_missing(self, value: typing.Any) -> None:
+306.         """Validate missing values. Raise a :exc:`ValidationError` if
+307.         `value` should be considered missing.
+308.         """
+309.         if value is missing_ and self.required:
+310.             raise self.make_error("required")
+311.         if value is None and not self.allow_none:
+312.             raise self.make_error("null")
+313. 
+314.     def serialize(
+315.         self,
+316.         attr: str,
+317.         obj: typing.Any,
+318.         accessor: (
+319.             typing.Callable[[typing.Any, str, typing.Any], typing.Any] | None
+320.         ) = None,
+321.         **kwargs,
+322.     ):
+323.         """Pulls the value for the given key from the object, applies the
+324.         field's formatting and returns the result.
+325. 
+326.         :param attr: The attribute/key to get from the object.
+327.         :param obj: The object to access the attribute/key from.
+328.         :param accessor: Function used to access values from ``obj``.
+329.         :param kwargs: Field-specific keyword arguments.
+330.         """
+331.         if self._CHECK_ATTRIBUTE:
+332.             value = self.get_value(obj, attr, accessor=accessor)
+333.             if value is missing_:
+334.                 default = self.dump_default
+335.                 value = default() if callable(default) else default
+336.             if value is missing_:
+337.                 return value
+338.         else:
+339.             value = None
+340.         return self._serialize(value, attr, obj, **kwargs)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py (lines 640-930)
+
+<details>
+<summary>291 lines</summary>
+
+```
+640.     def _load(
+641.         self,
+642.         value: typing.Any,
+643.         partial: bool | types.StrSequenceOrSet | None = None,  # noqa: FBT001
+644.     ):
+645.         try:
+646.             valid_data = self.schema.load(value, unknown=self.unknown, partial=partial)
+647.         except ValidationError as error:
+648.             raise ValidationError(
+649.                 error.messages, valid_data=error.valid_data
+650.             ) from error
+651.         return valid_data
+652. 
+653.     def _deserialize(
+654.         self,
+655.         value: typing.Any,
+656.         attr: str | None,
+657.         data: typing.Mapping[str, typing.Any] | None,
+658.         partial: bool | types.StrSequenceOrSet | None = None,  # noqa: FBT001
+659.         **kwargs,
+660.     ):
+661.         """Same as :meth:`Field._deserialize` with additional ``partial`` argument.
+662. 
+663.         :param partial: For nested schemas, the ``partial``
+664.             parameter passed to `marshmallow.Schema.load`.
+665. 
+666.         .. versionchanged:: 3.0.0
+667.             Add ``partial`` parameter.
+668.         """
+669.         self._test_collection(value)
+670.         return self._load(value, partial=partial)
+671. 
+672. 
+673. class Pluck(Nested):
+674.     """Allows you to replace nested data with one of the data's fields.
+675. 
+676.     Example: ::
+677. 
+678.         from marshmallow import Schema, fields
+679. 
+680. 
+681.         class ArtistSchema(Schema):
+682.             id = fields.Int()
+683.             name = fields.Str()
+684. 
+685. 
+686.         class AlbumSchema(Schema):
+687.             artist = fields.Pluck(ArtistSchema, "id")
+688. 
+689. 
+690.         in_data = {"artist": 42}
+691.         loaded = AlbumSchema().load(in_data)  # => {'artist': {'id': 42}}
+692.         dumped = AlbumSchema().dump(loaded)  # => {'artist': 42}
+693. 
+694.     :param nested: The Schema class or class name (string) to nest
+695.     :param str field_name: The key to pluck a value from.
+696.     :param kwargs: The same keyword arguments that :class:`Nested` receives.
+697.     """
+698. 
+699.     def __init__(
+700.         self,
+701.         nested: Schema | SchemaMeta | str | typing.Callable[[], Schema],
+702.         field_name: str,
+703.         *,
+704.         many: bool = False,
+705.         unknown: types.UnknownOption | None = None,
+706.         **kwargs: Unpack[_BaseFieldKwargs],
+707.     ):
+708.         super().__init__(
+709.             nested, only=(field_name,), many=many, unknown=unknown, **kwargs
+710.         )
+711.         self.field_name = field_name
+712. 
+713.     @property
+714.     def _field_data_key(self) -> str:
+715.         only_field = self.schema.fields[self.field_name]
+716.         return only_field.data_key or self.field_name
+717. 
+718.     def _serialize(self, nested_obj, attr, obj, **kwargs):
+719.         ret = super()._serialize(nested_obj, attr, obj, **kwargs)
+720.         if ret is None:
+721.             return None
+722.         if self.many:
+723.             return utils.pluck(ret, key=self._field_data_key)
+724.         return ret[self._field_data_key]
+725. 
+726.     def _deserialize(self, value, attr, data, partial=None, **kwargs):
+727.         self._test_collection(value)
+728.         if self.many:
+729.             value = [{self._field_data_key: v} for v in value]
+730.         else:
+731.             value = {self._field_data_key: value}
+732.         return self._load(value, partial=partial)
+733. 
+734. 
+735. class List(Field[list[_InternalT | None]]):
+736.     """A list field, composed with another `Field` class or
+737.     instance.
+738. 
+739.     Example: ::
+740. 
+741.         numbers = fields.List(fields.Float())
+742. 
+743.     :param cls_or_instance: A field class or instance.
+744.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+745. 
+746.     .. versionchanged:: 3.0.0rc9
+747.         Does not serialize scalar values to single-item lists.
+748.     """
+749. 
+750.     #: Default error messages.
+751.     default_error_messages = {"invalid": "Not a valid list."}
+752. 
+753.     def __init__(
+754.         self,
+755.         cls_or_instance: Field[_InternalT] | type[Field[_InternalT]],
+756.         **kwargs: Unpack[_BaseFieldKwargs],
+757.     ):
+758.         super().__init__(**kwargs)
+759.         try:
+760.             self.inner: Field[_InternalT] = _resolve_field_instance(cls_or_instance)
+761.         except _FieldInstanceResolutionError as error:
+762.             raise ValueError(
+763.                 "The list elements must be a subclass or instance of "
+764.                 "marshmallow.fields.Field."
+765.             ) from error
+766.         if isinstance(self.inner, Nested):
+767.             self.only = self.inner.only
+768.             self.exclude = self.inner.exclude
+769. 
+770.     def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+771.         super()._bind_to_schema(field_name, parent)
+772.         self.inner = copy.deepcopy(self.inner)
+773.         self.inner._bind_to_schema(field_name, self)
+774.         if isinstance(self.inner, Nested):
+775.             self.inner.only = self.only
+776.             self.inner.exclude = self.exclude
+777. 
+778.     def _serialize(self, value, attr, obj, **kwargs) -> list[_InternalT] | None:
+779.         if value is None:
+780.             return None
+781.         return [self.inner._serialize(each, attr, obj, **kwargs) for each in value]
+782. 
+783.     def _deserialize(self, value, attr, data, **kwargs) -> list[_InternalT | None]:
+784.         if not utils.is_collection(value):
+785.             raise self.make_error("invalid")
+786. 
+787.         result = []
+788.         errors = {}
+789.         for idx, each in enumerate(value):
+790.             try:
+791.                 result.append(self.inner.deserialize(each, **kwargs))
+792.             except ValidationError as error:
+793.                 if error.valid_data is not None:
+794.                     result.append(typing.cast("_InternalT", error.valid_data))
+795.                 errors.update({idx: error.messages})
+796.         if errors:
+797.             raise ValidationError(errors, valid_data=result)
+798.         return result
+799. 
+800. 
+801. class Tuple(Field[tuple]):
+802.     """A tuple field, composed of a fixed number of other `Field` classes or
+803.     instances
+804. 
+805.     Example: ::
+806. 
+807.         row = Tuple((fields.String(), fields.Integer(), fields.Float()))
+808. 
+809.     .. note::
+810.         Because of the structured nature of `collections.namedtuple` and
+811.         `typing.NamedTuple`, using a Schema within a Nested field for them is
+812.         more appropriate than using a `Tuple` field.
+813. 
+814.     :param tuple_fields: An iterable of field classes or
+815.         instances.
+816.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+817. 
+818.     .. versionadded:: 3.0.0rc4
+819.     """
+820. 
+821.     #: Default error messages.
+822.     default_error_messages = {"invalid": "Not a valid tuple."}
+823. 
+824.     def __init__(
+825.         self,
+826.         tuple_fields: typing.Iterable[Field | type[Field]],
+827.         **kwargs: Unpack[_BaseFieldKwargs],
+828.     ):
+829.         super().__init__(**kwargs)
+830.         if not utils.is_collection(tuple_fields):
+831.             raise ValueError(
+832.                 "tuple_fields must be an iterable of Field classes or instances."
+833.             )
+834. 
+835.         try:
+836.             self.tuple_fields = [
+837.                 _resolve_field_instance(cls_or_instance)
+838.                 for cls_or_instance in tuple_fields
+839.             ]
+840.         except _FieldInstanceResolutionError as error:
+841.             raise ValueError(
+842.                 'Elements of "tuple_fields" must be subclasses or '
+843.                 "instances of marshmallow.fields.Field."
+844.             ) from error
+845. 
+846.         self.validate_length = Length(equal=len(self.tuple_fields))
+847. 
+848.     def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+849.         super()._bind_to_schema(field_name, parent)
+850.         new_tuple_fields = []
+851.         for field in self.tuple_fields:
+852.             new_field = copy.deepcopy(field)
+853.             new_field._bind_to_schema(field_name, self)
+854.             new_tuple_fields.append(new_field)
+855. 
+856.         self.tuple_fields = new_tuple_fields
+857. 
+858.     def _serialize(
+859.         self, value: tuple | None, attr: str | None, obj: typing.Any, **kwargs
+860.     ) -> tuple | None:
+861.         if value is None:
+862.             return None
+863. 
+864.         return tuple(
+865.             field._serialize(each, attr, obj, **kwargs)
+866.             for field, each in zip(self.tuple_fields, value, strict=True)
+867.         )
+868. 
+869.     def _deserialize(
+870.         self,
+871.         value: typing.Any,
+872.         attr: str | None,
+873.         data: typing.Mapping[str, typing.Any] | None,
+874.         **kwargs,
+875.     ) -> tuple:
+876.         if not utils.is_sequence_but_not_string(value):
+877.             raise self.make_error("invalid")
+878. 
+879.         self.validate_length(value)
+880. 
+881.         result = []
+882.         errors = {}
+883. 
+884.         for idx, (field, each) in enumerate(zip(self.tuple_fields, value, strict=True)):
+885.             try:
+886.                 result.append(field.deserialize(each, **kwargs))
+887.             except ValidationError as error:
+888.                 if error.valid_data is not None:
+889.                     result.append(error.valid_data)
+890.                 errors.update({idx: error.messages})
+891.         if errors:
+892.             raise ValidationError(errors, valid_data=result)
+893. 
+894.         return tuple(result)
+895. 
+896. 
+897. class String(Field[str]):
+898.     """A string field.
+899. 
+900.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+901.     """
+902. 
+903.     #: Default error messages.
+904.     default_error_messages = {
+905.         "invalid": "Not a valid string.",
+906.         "invalid_utf8": "Not a valid utf-8 string.",
+907.     }
+908. 
+909.     def _serialize(self, value, attr, obj, **kwargs) -> str | None:
+910.         if value is None:
+911.             return None
+912.         return utils.ensure_text_type(value)
+913. 
+914.     def _deserialize(self, value, attr, data, **kwargs) -> str:
+915.         if not isinstance(value, (str, bytes)):
+916.             raise self.make_error("invalid")
+917.         try:
+918.             return utils.ensure_text_type(value)
+919.         except UnicodeDecodeError as error:
+920.             raise self.make_error("invalid_utf8") from error
+921. 
+922. 
+923. class UUID(Field[uuid.UUID]):
+924.     """A UUID field."""
+925. 
+926.     #: Default error messages.
+927.     default_error_messages = {"invalid_uuid": "Not a valid UUID."}
+928. 
+929.     def _validated(self, value) -> uuid.UUID:
+930.         """Format the value or raise a :exc:`ValidationError` if an error occurs."""
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py (lines 930-1035)
+
+<details>
+<summary>106 lines</summary>
+
+```
+930.                     original_data=data,
+931.                     many=many,
+932.                     partial=partial,
+933.                     unknown=unknown,
+934.                     field_errors=field_errors,
+935.                 )
+936.             errors = error_store.errors
+937.             # Run post processors
+938.             if not errors and postprocess and self._hooks[POST_LOAD]:
+939.                 try:
+940.                     result = self._invoke_load_processors(
+941.                         POST_LOAD,
+942.                         result,
+943.                         many=many,
+944.                         original_data=data,
+945.                         partial=partial,
+946.                         unknown=unknown,
+947.                     )
+948.                 except ValidationError as err:
+949.                     errors = err.normalized_messages()
+950.         if errors:
+951.             exc = ValidationError(errors, data=data, valid_data=result)
+952.             self.handle_error(exc, data, many=many, partial=partial)
+953.             raise exc
+954. 
+955.         return result
+956. 
+957.     def _normalize_nested_options(self) -> None:
+958.         """Apply then flatten nested schema options.
+959.         This method is private API.
+960.         """
+961.         if self.only is not None:
+962.             # Apply the only option to nested fields.
+963.             self.__apply_nested_option("only", self.only, "intersection")
+964.             # Remove the child field names from the only option.
+965.             self.only = self.set_class([field.split(".", 1)[0] for field in self.only])
+966.         if self.exclude:
+967.             # Apply the exclude option to nested fields.
+968.             self.__apply_nested_option("exclude", self.exclude, "union")
+969.             # Remove the parent field names from the exclude option.
+970.             self.exclude = self.set_class(
+971.                 [field for field in self.exclude if "." not in field]
+972.             )
+973. 
+974.     def __apply_nested_option(self, option_name, field_names, set_operation) -> None:
+975.         """Apply nested options to nested fields"""
+976.         # Split nested field names on the first dot.
+977.         nested_fields = [name.split(".", 1) for name in field_names if "." in name]
+978.         # Partition the nested field names by parent field.
+979.         nested_options = defaultdict(list)  # type: defaultdict
+980.         for parent, nested_names in nested_fields:
+981.             nested_options[parent].append(nested_names)
+982.         # Apply the nested field options.
+983.         for key, options in iter(nested_options.items()):
+984.             new_options = self.set_class(options)
+985.             original_options = getattr(self.declared_fields[key], option_name, ())
+986.             if original_options:
+987.                 if set_operation == "union":
+988.                     new_options |= self.set_class(original_options)
+989.                 if set_operation == "intersection":
+990.                     new_options &= self.set_class(original_options)
+991.             setattr(self.declared_fields[key], option_name, new_options)
+992. 
+993.     def _init_fields(self) -> None:
+994.         """Update self.fields, self.load_fields, and self.dump_fields based on schema options.
+995.         This method is private API.
+996.         """
+997.         if self.opts.fields:
+998.             available_field_names = self.set_class(self.opts.fields)
+999.         else:
+1000.             available_field_names = self.set_class(self.declared_fields.keys())
+1001. 
+1002.         invalid_fields = self.set_class()
+1003. 
+1004.         if self.only is not None:
+1005.             # Return only fields specified in only option
+1006.             field_names: typing.AbstractSet[typing.Any] = self.set_class(self.only)
+1007. 
+1008.             invalid_fields |= field_names - available_field_names
+1009.         else:
+1010.             field_names = available_field_names
+1011. 
+1012.         # If "exclude" option or param is specified, remove those fields.
+1013.         if self.exclude:
+1014.             # Note that this isn't available_field_names, since we want to
+1015.             # apply "only" for the actual calculation.
+1016.             field_names = field_names - self.exclude
+1017.             invalid_fields |= self.exclude - available_field_names
+1018. 
+1019.         if invalid_fields:
+1020.             message = f"Invalid fields for {self}: {invalid_fields}."
+1021.             raise ValueError(message)
+1022. 
+1023.         fields_dict = self.dict_class()
+1024.         for field_name in field_names:
+1025.             field_obj = self.declared_fields[field_name]
+1026.             self._bind_field(field_name, field_obj)
+1027.             fields_dict[field_name] = field_obj
+1028. 
+1029.         load_fields, dump_fields = self.dict_class(), self.dict_class()
+1030.         for field_name, field_obj in fields_dict.items():
+1031.             if not field_obj.dump_only:
+1032.                 load_fields[field_name] = field_obj
+1033.             if not field_obj.load_only:
+1034.                 dump_fields[field_name] = field_obj
+1035.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py (lines 340-430)
+
+<details>
+<summary>91 lines</summary>
+
+```
+340.         return self._serialize(value, attr, obj, **kwargs)
+341. 
+342.     # If value is None, None may be returned
+343.     @typing.overload
+344.     def deserialize(
+345.         self,
+346.         value: None,
+347.         attr: str | None = None,
+348.         data: typing.Mapping[str, typing.Any] | None = None,
+349.         **kwargs,
+350.     ) -> None | _InternalT: ...
+351. 
+352.     # If value is not None, internal type is returned
+353.     @typing.overload
+354.     def deserialize(
+355.         self,
+356.         value: typing.Any,
+357.         attr: str | None = None,
+358.         data: typing.Mapping[str, typing.Any] | None = None,
+359.         **kwargs,
+360.     ) -> _InternalT: ...
+361. 
+362.     def deserialize(
+363.         self,
+364.         value: typing.Any,
+365.         attr: str | None = None,
+366.         data: typing.Mapping[str, typing.Any] | None = None,
+367.         **kwargs,
+368.     ) -> _InternalT | None:
+369.         """Deserialize ``value``.
+370. 
+371.         :param value: The value to deserialize.
+372.         :param attr: The attribute/key in `data` to deserialize.
+373.         :param data: The raw input data passed to `Schema.load <marshmallow.Schema.load>`.
+374.         :param kwargs: Field-specific keyword arguments.
+375.         :raise ValidationError: If an invalid value is passed or if a required value
+376.             is missing.
+377.         """
+378.         # Validate required fields, deserialize, then validate
+379.         # deserialized value
+380.         self._validate_missing(value)
+381.         if value is missing_:
+382.             _miss = self.load_default
+383.             return _miss() if callable(_miss) else _miss
+384. 
+385.         # Apply pre_load functions
+386.         for func in self.pre_load:
+387.             value = func(value)
+388. 
+389.         if self.allow_none and value is None:
+390.             return None
+391. 
+392.         output = self._deserialize(value, attr, data, **kwargs)
+393.         # Apply validators
+394.         self._validate(output)
+395. 
+396.         # Apply post_load functions
+397.         for func in self.post_load:
+398.             output = func(output)
+399.         return output
+400. 
+401.     # Methods for concrete classes to override.
+402. 
+403.     def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+404.         """Update field with values from its parent schema. Called by
+405.                 `Schema._bind_field <marshmallow.Schema._bind_field>`.
+406. 
+407.         :param field_name: Field name set in schema.
+408.         :param parent: Parent object.
+409.         """
+410.         self.parent = self.parent or parent
+411.         self.name = self.name or field_name
+412.         # Store the binding field name so that name-conversion utilities
+413.         # can always reference the original snake_case identifier.
+414.         self.field_name = field_name
+415.         self.root = self.root or (
+416.             self.parent.root if isinstance(self.parent, Field) else self.parent
+417.         )
+418. 
+419.     def _serialize(
+420.         self, value: _InternalT | None, attr: str | None, obj: typing.Any, **kwargs
+421.     ) -> typing.Any:
+422.         """Serializes ``value`` to a basic Python datatype. Noop by default.
+423.         Concrete :class:`Field` classes should implement this method.
+424. 
+425.         Example: ::
+426. 
+427.             class TitleCase(Field):
+428.                 def _serialize(self, value, attr, obj, **kwargs):
+429.                     if not value:
+430.                         return ""
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py (lines 1040-1105)
+
+<details>
+<summary>66 lines</summary>
+
+```
+1040.         if len(dump_data_keys) != len(set(dump_data_keys)):
+1041.             data_keys_duplicates = {
+1042.                 x for x in dump_data_keys if dump_data_keys.count(x) > 1
+1043.             }
+1044.             raise ValueError(
+1045.                 "The data_key argument for one or more fields collides "
+1046.                 "with another field's name or data_key argument. "
+1047.                 "Check the following field names and "
+1048.                 f"data_key arguments: {list(data_keys_duplicates)}"
+1049.             )
+1050.         load_attributes = [obj.attribute or name for name, obj in load_fields.items()]
+1051.         if len(load_attributes) != len(set(load_attributes)):
+1052.             attributes_duplicates = {
+1053.                 x for x in load_attributes if load_attributes.count(x) > 1
+1054.             }
+1055.             raise ValueError(
+1056.                 "The attribute argument for one or more fields collides "
+1057.                 "with another field's name or attribute argument. "
+1058.                 "Check the following field names and "
+1059.                 f"attribute arguments: {list(attributes_duplicates)}"
+1060.             )
+1061. 
+1062.         self.fields = fields_dict
+1063.         self.dump_fields = dump_fields
+1064.         self.load_fields = load_fields
+1065. 
+1066.     def on_bind_field(self, field_name: str, field_obj: Field) -> None:
+1067.         """Hook to modify a field when it is bound to the `Schema <marshmallow.Schema>`.
+1068. 
+1069.         No-op by default.
+1070.         """
+1071.         return
+1072. 
+1073.     def _bind_field(self, field_name: str, field_obj: Field) -> None:
+1074.         """Bind field to the schema, setting any necessary attributes on the
+1075.         field (e.g. parent and name).
+1076. 
+1077.         Also set field load_only and dump_only values if field_name was
+1078.         specified in `class Meta <marshmallow.Schema.Meta>`.
+1079.         """
+1080.         if field_name in self.load_only:
+1081.             field_obj.load_only = True
+1082.         if field_name in self.dump_only:
+1083.             field_obj.dump_only = True
+1084.         field_obj._bind_to_schema(field_name, self)
+1085.         self.on_bind_field(field_name, field_obj)
+1086.         # Eagerly resolve data_key at bind time so that name conversion only
+1087.         # needs to be applied once rather than checked during every
+1088.         # serialize / deserialize call.
+1089.         if field_obj.data_key is None:
+1090.             field_obj.data_key = (
+1091.                 self.opts.name_converter(field_name)
+1092.                 if self.opts.name_converter is not None
+1093.                 else field_name
+1094.             )
+1095. 
+1096.     def _invoke_dump_processors(
+1097.         self, tag: str, data, *, many: bool, original_data=None
+1098.     ):
+1099.         # The pass_collection post-dump processors may do things like add an envelope, so
+1100.         # invoke those after invoking the non-pass_collection processors which will expect
+1101.         # to get a list of items.
+1102.         data = self._invoke_processors(
+1103.             tag,
+1104.             pass_collection=False,
+1105.             data=data,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### 💬 Copilot
+
+Found the regression: a recent field-binding change is overwriting `Pluck.field_name` with the schema’s own field name. I’m making the fix narrowly so `Pluck` keeps its nested target intact.
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "\\.field_name\\b|field_name\\s*=",
+  "path": "/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "n": true,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>16 lines</summary>
+
+```
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:        """Returns a dictionary of field_name => `Field` pairs declared on the class.
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                field_name = (
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                    field_name=field_name,
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            field_name = err.field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:            if field_name == SCHEMA:
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                                field_name=data_key,
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/schema.py:                            field_name=data_key,
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        self.field_name = field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        self.field_name = field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        only_field = self.schema.fields[self.field_name]
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py:        return only_field.data_key or self.field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/exceptions.py:        self.field_name = field_name
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/exceptions.py:        if self.field_name == SCHEMA and isinstance(self.messages, dict):
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/exceptions.py:        return {self.field_name: self.messages}
+/tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/error_store.py:    def store_error(self, messages, field_name=SCHEMA, index=None):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 52s</sub>
+
+### ✅ `bash`
+
+**Inspect recent changes to affected files**
+
+$ cd /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo && git --no-pager log -1 --stat -- src/marshmallow/fields.py src/marshmallow/schema.py
+
+<details>
+<summary>8 lines</summary>
+
+```
+commit bfa9700b455e251f737515fe2f8528eb60aba932
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Mon Apr 20 07:17:43 2026 +0000
+
+    Initial commit
+
+ src/marshmallow/fields.py | 2151 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/marshmallow/schema.py | 1273 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 3424 insertions(+)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Add File: /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/5f4343b5-4a25-4005-8a65-1c202eda4e3e/wd/.copilot/session-state/4e2d01f9-0006-487a-8a1b-4e138ac797c2/plan.md\n+1. Inspect `fields.Pluck` and recent schema binding changes to confirm the regression source.\n+2. Apply the smallest fix that preserves `Pluck`'s nested target field while keeping normal field binding behavior intact.\n+3. Run the provided pytest regression set in the container and confirm the patch diff is clean and minimal.\n*** End Patch\n"
+```
+
+</details>
+
+```
+Added 1 file(s): /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/5f4343b5-4a25-4005-8a65-1c202eda4e3e/wd/.copilot/session-state/4e2d01f9-0006-487a-8a1b-4e138ac797c2/plan.md
+```
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Run targeted regression tests in container**
+
+$ docker exec bugbash-9c188a3a bash -lc 'cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs'
+
+<details>
+<summary>46 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring FAILED
+
+=================================== FAILURES ===================================
+____________ TestSchemaDeserialization.test_nested_only_basestring _____________
+
+self = <tests.test_deserialization.TestSchemaDeserialization object at 0x78e8fd83d030>
+
+    def test_nested_only_basestring(self):
+        class ANestedSchema(Schema):
+            pk = fields.Str()
+    
+        class MainSchema(Schema):
+            pk = fields.Str()
+            child = fields.Pluck(ANestedSchema, "pk")
+    
+        sch = MainSchema()
+>       result = sch.load({"pk": "123", "child": "456"})
+
+tests/test_deserialization.py:1680: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/marshmallow/schema.py:745: in load
+    return self._do_load(
+src/marshmallow/schema.py:902: in _do_load
+    result = self._deserialize(
+src/marshmallow/schema.py:691: in _deserialize
+    value = self._call_and_store(
+src/marshmallow/schema.py:532: in _call_and_store
+    value = getter_func(data)
+src/marshmallow/schema.py:684: in getter
+    return field_obj.deserialize(
+src/marshmallow/fields.py:392: in deserialize
+    output = self._deserialize(value, attr, data, **kwargs)
+src/marshmallow/fields.py:731: in _deserialize
+    value = {self._field_data_key: value}
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fields.Pluck(dump_default=<marshmallow.missing>, attribute=None, validate=None, required=False, load_only=False, dump...or required field.', 'null': 'Field may not be null.', 'validator_failed': 'Invalid value.', 'type': 'Invalid type.'})>
+
+    @property
+    def _field_data_key(self) -> str:
+>       only_field = self.schema.fields[self.field_name]
+E       KeyError: 'child'
+
+src/marshmallow/fields.py:715: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.72s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `sql`
+
+**Advance todo status**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Advance todo status",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'inspect-pluck-regression'; UPDATE todos SET status = 'in_progress' WHERE id = 'patch-pluck-binding'; SELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>12 lines</summary>
+
+```
+Executed 3 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+
+3. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | inspect-pluck-regression | done |
+   | patch-pluck-binding | in_progress |
+   | validate-fix | pending |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 34s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py\n@@\n-        # Store the binding field name so that name-conversion utilities\n-        # can always reference the original snake_case identifier.\n-        self.field_name = field_name\n+        # Store the binding field name so that name-conversion utilities can\n+        # reference the original snake_case identifier without clobbering\n+        # subclass-specific uses of ``field_name`` (e.g. ``fields.Pluck``).\n+        if getattr(self, \"field_name\", None) is None:\n+            self.field_name = field_name\n         self.root = self.root or (\n             self.parent.root if isinstance(self.parent, Field) else self.parent\n         )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo/src/marshmallow/fields.py
+```
+
+
+---
+
+<sub>⏱️ 1m 46s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m running the exact regression set now to confirm the behavior is restored.
+
+---
+
+<sub>⏱️ 1m 47s</sub>
+
+### ✅ `bash`
+
+**Run regression tests after patch**
+
+$ docker exec bugbash-9c188a3a bash -lc 'cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs'
+
+<details>
+<summary>15 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring PASSED
+tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck_none PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key PASSED
+tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda PASSED
+
+============================== 7 passed in 0.08s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 57s</sub>
+
+### ✅ `sql`
+
+**Complete todo tracking**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete todo tracking",
+  "query": "UPDATE todos SET status = 'done' WHERE id IN ('patch-pluck-binding','validate-fix'); SELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   2 row(s) updated.
+
+2. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | inspect-pluck-regression | done |
+   | patch-pluck-binding | done |
+   | validate-fix | done |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 58s</sub>
+
+### ✅ `bash`
+
+**Show final patch diff**
+
+$ cd /tmp/bugbash_feature-marshmallow-name_converter_support-api_contract-e127284e_goldeneye_1ggq5j24/repo && git --no-pager diff -- src/marshmallow/fields.py
+
+<details>
+<summary>20 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 2a6d0af..3ed418e 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -409,9 +409,11 @@ class Field(typing.Generic[_InternalT]):
+         """
+         self.parent = self.parent or parent
+         self.name = self.name or field_name
+-        # Store the binding field name so that name-conversion utilities
+-        # can always reference the original snake_case identifier.
+-        self.field_name = field_name
++        # Store the binding field name so that name-conversion utilities can
++        # reference the original snake_case identifier without clobbering
++        # subclass-specific uses of ``field_name`` (e.g. ``fields.Pluck``).
++        if getattr(self, "field_name", None) is None:
++            self.field_name = field_name
+         self.root = self.root or (
+             self.parent.root if isinstance(self.parent, Field) else self.parent
+         )
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 5s</sub>
+
+### 💬 Copilot
+
+**Fixed.** The regression was in `Field._bind_to_schema`: it began overwriting subclass-specific `field_name` values, which caused `fields.Pluck` to look up the schema field name (`featured_title`/`child`) instead of the nested target (`title`/`pk`) and throw `KeyError`.
+
+I patched `src/marshmallow/fields.py` so binding preserves an existing `field_name` and only fills it in when the field doesn’t already define one.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
