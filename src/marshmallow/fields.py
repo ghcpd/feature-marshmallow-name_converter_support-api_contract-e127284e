@@ -240,6 +240,7 @@ class Field(typing.Generic[_InternalT]):
 
         self.parent: Field | Schema | None = None
         self.name: str | None = None
+        self._bind_field_name: str | None = None
         self.root: Schema | None = None
 
     def __repr__(self) -> str:
@@ -411,7 +412,7 @@ class Field(typing.Generic[_InternalT]):
         self.name = self.name or field_name
         # Store the binding field name so that name-conversion utilities
         # can always reference the original snake_case identifier.
-        self.field_name = field_name
+        self._bind_field_name = self._bind_field_name or field_name
         self.root = self.root or (
             self.parent.root if isinstance(self.parent, Field) else self.parent
         )
