@@ -409,9 +409,11 @@ class Field(typing.Generic[_InternalT]):
         """
         self.parent = self.parent or parent
         self.name = self.name or field_name
-        # Store the binding field name so that name-conversion utilities
-        # can always reference the original snake_case identifier.
-        self.field_name = field_name
+        # Store the binding field name so that name-conversion utilities can
+        # reference the original snake_case identifier without clobbering
+        # subclass-specific uses of ``field_name`` (e.g. ``fields.Pluck``).
+        if getattr(self, "field_name", None) is None:
+            self.field_name = field_name
         self.root = self.root or (
             self.parent.root if isinstance(self.parent, Field) else self.parent
         )
